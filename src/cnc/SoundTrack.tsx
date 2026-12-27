@@ -4,7 +4,8 @@
  */
 import { Audio } from "@remotion/media";
 import React from "react";
-import { interpolate, Sequence, staticFile } from "remotion";
+import { Sequence, staticFile } from "remotion";
+import { ducking } from "../lib/narration";
 import { EX, POINTS, ramp, rigAt, SWAP } from "./rig";
 import type { AxisName } from "./theme";
 import { at, CNC_DURATION, end, LINES, part, S, within } from "./timeline";
@@ -16,13 +17,7 @@ const BED_DUCKED = 0.13;
 const sfx = (name: string) => staticFile(`cnc/sfx/${name}.mp3`);
 
 /** Music sits back while someone is talking and comes up in the gaps. */
-const DUCK = Array.from({ length: CNC_DURATION }, (_, f) => {
-  const gap = Math.min(...LINES.map((l) => Math.max(0, l.from - f, f - l.to)));
-  return interpolate(gap, [2, 16], [BED_DUCKED, BED_OPEN], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-});
+const DUCK = ducking(LINES, CNC_DURATION, BED_DUCKED, BED_OPEN);
 const bedVolume = (f: number) => {
   const i = Math.max(0, Math.min(CNC_DURATION - 1, f));
   return DUCK[i] * ramp(i, 0, 12) * (1 - ramp(i, CNC_DURATION - 50, CNC_DURATION - 2));

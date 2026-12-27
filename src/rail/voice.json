@@ -1,0 +1,227 @@
+[
+  {
+    "id": "h1",
+    "scene": "hook",
+    "text": "To most people, this is one railcar.",
+    "seconds": 2.44,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "h2",
+    "scene": "hook",
+    "text": "To a machinist, it looks more like this.",
+    "seconds": 2.54,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "x1",
+    "scene": "xray",
+    "text": "Under the paint are axles, valves, links, and pins.",
+    "seconds": 3.61,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "x2",
+    "scene": "xray",
+    "text": "Each one has to fit the part next to it. Getting that fit is what CNC machining is for.",
+    "seconds": 5.43,
+    "parts": [
+      0.0,
+      2.32
+    ]
+  },
+  {
+    "id": "x3",
+    "scene": "xray",
+    "text": "CNC just means a computer steers the cutting tool, following the numbers on the drawing.",
+    "seconds": 5.08,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "t1",
+    "scene": "lathe",
+    "text": "Take an axle. It's round, so it goes on a lathe.",
+    "seconds": 3.05,
+    "parts": [
+      0.0,
+      1.13
+    ]
+  },
+  {
+    "id": "t2",
+    "scene": "lathe",
+    "text": "On a lathe, the part spins, and the tool slides along it.",
+    "seconds": 3.48,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "t3",
+    "scene": "lathe",
+    "text": "Each pass peels off a thin layer, until every step is the right diameter.",
+    "seconds": 4.39,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "t4",
+    "scene": "lathe",
+    "text": "The ends carry the bearings, so they matter most. Those are often held to about a thousandth of an inch.",
+    "seconds": 5.69,
+    "parts": [
+      0.0,
+      3.04
+    ]
+  },
+  {
+    "id": "m1",
+    "scene": "mill",
+    "text": "A brake valve isn't round. So now it's the other way around.",
+    "seconds": 3.44,
+    "parts": [
+      0.0,
+      1.86
+    ]
+  },
+  {
+    "id": "m2",
+    "scene": "mill",
+    "text": "The block holds still, and the tool spins.",
+    "seconds": 2.85,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "m3",
+    "scene": "mill",
+    "text": "It flattens the faces, then drills the passages that carry the air.",
+    "seconds": 3.81,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "m4",
+    "scene": "section",
+    "text": "But inside the block, those holes have to meet.",
+    "seconds": 2.57,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "m5",
+    "scene": "section",
+    "text": "Miss by a little, and the air stops. Hit it, and the air gets through.",
+    "seconds": 4.52,
+    "parts": [
+      0.0,
+      2.72
+    ]
+  },
+  {
+    "id": "c1",
+    "scene": "rough",
+    "text": "Some parts don't start as a block at all.",
+    "seconds": 2.3,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "c2",
+    "scene": "rough",
+    "text": "Castings and forgings arrive almost finished, with a rough skin.",
+    "seconds": 3.86,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "c3",
+    "scene": "rough",
+    "text": "So the machine only cuts where another part will touch.",
+    "seconds": 3.01,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "c4",
+    "scene": "rough",
+    "text": "Everything else can stay rough.",
+    "seconds": 1.73,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "p1",
+    "scene": "fit",
+    "text": "Why so much care over a few surfaces?",
+    "seconds": 2.3,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "p2",
+    "scene": "fit",
+    "text": "Make a pin too big, and it won't go in. Too small, and it knocks around until the hole wears out.",
+    "seconds": 6.11,
+    "parts": [
+      0.0,
+      2.86
+    ]
+  },
+  {
+    "id": "p3",
+    "scene": "fit",
+    "text": "Cut it to size, and it slides right in.",
+    "seconds": 2.47,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "f1",
+    "scene": "back",
+    "text": "Now, put everything back.",
+    "seconds": 1.59,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "f2",
+    "scene": "back",
+    "text": "Turned parts. Milled parts. Castings and forgings, finished where they fit.",
+    "seconds": 4.97,
+    "parts": [
+      0.0,
+      1.06,
+      2.22
+    ]
+  },
+  {
+    "id": "f3",
+    "scene": "back",
+    "text": "You'd never know they were there. But they're why it rolls.",
+    "seconds": 3.56,
+    "parts": [
+      0.0,
+      1.99
+    ]
+  }
+]

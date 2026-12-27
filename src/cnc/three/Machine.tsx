@@ -60,8 +60,10 @@ export const Machine: React.FC<{
   rig: Rig;
   mats: Mats;
   frame: number;
+  /** Replaces the end mill. Its origin is the tool tip. */
+  tool?: React.ReactNode;
   children?: React.ReactNode;
-}> = ({ rig, mats, frame, children }) => {
+}> = ({ rig, mats, frame, tool, children }) => {
   const tx = -rig.x / 10;
   const sz = rig.y / 10;
   const tip = STOCK_TOP + rig.z / 10;
@@ -117,11 +119,7 @@ export const Machine: React.FC<{
 
       {/* Head */}
       <group position={[0, tip, 0]}>
-        <Tool
-          angle={-frame * 0.83 * rig.spin}
-          spin={rig.spin}
-          mats={mats}
-        />
+        {tool ?? <Tool angle={-frame * 0.83 * rig.spin} spin={rig.spin} mats={mats} />}
         <Box size={[11, 10, 1.6]} at={[0, HEAD_OFFSET + 5.4, -10.8]} mat={mats.iron} r={0.3} />
         <Box size={[8.4, 11, 13.4]} at={[0, HEAD_OFFSET + 5.3, -3.6]} mat={mats.body} r={1} />
         <Cyl r={2.9} h={3} at={[0, HEAD_OFFSET + 12, -0.6]} mat={mats.dark} />

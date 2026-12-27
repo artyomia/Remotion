@@ -13,6 +13,7 @@ All on-screen copy is Vietnamese.
 | `PADBrandDebutVertical` | 1080x1920 | 30  | 1350   | 45 s   | Same, vertical |
 | `PADLogoDebut`          | 1080x1920 | 30  | 900    | 30 s   | 3D style prototype (scenes 4 to 6 only) |
 | `CncExplainer`          | 1920x1080 | 30  | 3394   | 113 s  | Unbranded explainer: how a CNC machine works (3D, Vietnamese narration) |
+| `RailExplainer`         | 1920x1080 | 30  | 3396   | 113 s  | Unbranded explainer: CNC machining for rail (3D, English narration) |
 
 Both compositions use the same scenes. Every scene reads the frame size with
 `useVideoConfig()` and switches to a vertical layout (60px margins instead of 120px).
@@ -236,6 +237,34 @@ Music and effects are generated from scratch and need no licence.
 With software WebGL, each browser renders 3D on about one CPU core. Rendering
 separate `--frames` ranges side by side and joining them is much faster than
 raising `--concurrency`.
+
+## Rail explainer (`RailExplainer`)
+
+"Look past the paint." A railcar turns see-through and its machined parts light
+up. Then one axle is turned, one brake valve is milled and cut open, a casting
+and a forging are finished only where they touch other parts, and three pins
+show why size matters. Orange always marks a surface cut by CNC.
+
+```console
+npx remotion render RailExplainer out/rail-16x9.mp4
+npx remotion render RailExplainer out/rail-no-subs.mp4 --props='{"subtitles":false}'
+```
+
+| Path | Content |
+| --- | --- |
+| `scripts/rail/script.json` | Narration text, one entry per line |
+| `scripts/rail/takes/`, `takes.json` | The narration as recorded, and where each line starts and ends |
+| `scripts/cnc/voice_takes.py rail` | Cuts the take into `public/rail/vo/` and writes `src/rail/voice.json` |
+| `scripts/rail/sfx.py` | Synthesizes the music bed and effects in `public/rail/sfx/` |
+| `src/rail/timeline.ts` | Cue frames, taken from the measured voice lengths |
+| `src/rail/story.ts` | What moves when: train, scanner, lathe, mill, drills, air, pins |
+| `src/rail/camera.ts` | Shots |
+| `src/rail/three/`, `src/rail/overlays/` | 3D scenes and on-screen text |
+| `src/lib/narration.ts`, `src/lib/shots.ts` | Timing and camera helpers shared with `CncExplainer` |
+
+Same voice and credits as above. The models are illustrative, not drawings of a
+specific product. "0.001 in" is a common order of size for bearing seats, not a
+quoted rail standard: use the tolerance on the part's own drawing.
 
 ## License
 

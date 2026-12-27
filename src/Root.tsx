@@ -8,6 +8,8 @@ import { PADBrandDebut } from "./PADBrandDebut";
 import { DEBUT_DURATION, DEBUT_FPS } from "./debut/config";
 import { PADLogoDebut } from "./debut/PADLogoDebut";
 import { PADDebutFilm } from "./film/PADDebutFilm";
+import { RailExplainer } from "./rail/RailExplainer";
+import { FPS as RAIL_FPS, RAIL_DURATION } from "./rail/timeline";
 import { PADSocialDebut } from "./social/PADSocialDebut";
 import { SOCIAL_DURATION, SOCIAL_FPS } from "./social/timeline";
 
@@ -24,6 +26,15 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{ subtitles: true }}
         durationInFrames={CNC_DURATION}
         fps={CNC_FPS}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="RailExplainer"
+        component={RailExplainer}
+        defaultProps={{ subtitles: true }}
+        durationInFrames={RAIL_DURATION}
+        fps={RAIL_FPS}
         width={1920}
         height={1080}
       />

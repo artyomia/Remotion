@@ -1,6 +1,7 @@
 /** Small building blocks shared by the overlays. */
 import React from "react";
 import { AbsoluteFill, Easing, interpolate } from "remotion";
+import type { Line } from "../../lib/narration";
 import { ramp } from "../rig";
 import { C, MONO, SANS } from "../theme";
 import { LINES } from "../timeline";
@@ -176,8 +177,8 @@ export const Heading: React.FC<{ children: React.ReactNode; size?: number; style
   </div>
 );
 
-export const Subtitles: React.FC<{ f: number }> = ({ f }) => {
-  const line = LINES.find((l, i) => f >= l.from - 3 && f < Math.min(l.to + 14, (LINES[i + 1]?.from ?? 1e9) - 3));
+export const Subtitles: React.FC<{ f: number; lines?: Line[] }> = ({ f, lines = LINES }) => {
+  const line = lines.find((l, i) => f >= l.from - 3 && f < Math.min(l.to + 14, (lines[i + 1]?.from ?? 1e9) - 3));
   if (!line) return null;
   return (
     <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 51 }}>

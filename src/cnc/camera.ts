@@ -1,15 +1,7 @@
-/**
- * One camera, one world. Keyframes ease from hold to hold; `cut` jumps.
- * `project` maps a world point to screen pixels so overlay labels and drawings
- * stay locked to the 3D scene.
- */
-import { Easing, interpolate } from "remotion";
-import * as THREE from "three";
+/** Every shot of the film. How shots move is in lib/shots.ts. */
+import { makeCamera, type Shot } from "../lib/shots";
 import { CUT_SHOTS, SWAP } from "./rig";
 import { at, CNC_DURATION, end, S } from "./timeline";
-
-type V3 = [number, number, number];
-type Shot = { f: number; p: V3; t: V3; fov: number; cut?: boolean };
 
 export const W = 1920;
 export const H = 1080;
@@ -78,46 +70,4 @@ export const SHOTS: Shot[] = [
   { f: CNC_DURATION, p: [38, 32, 80], t: [-13, 21, 0], fov: 31 },
 ];
 
-const ease = Easing.bezier(0.5, 0, 0.2, 1);
-const linear = Easing.linear;
-
-export const cameraAt = (f: number) => {
-  let i = 0;
-  while (i < SHOTS.length - 1 && SHOTS[i + 1].f <= f) i++;
-  const a = SHOTS[i];
-  const b = SHOTS[Math.min(i + 1, SHOTS.length - 1)];
-  if (b.cut || b === a || b.f === a.f) return { p: a.p, t: a.t, fov: a.fov };
-  // Slow drifts run at constant speed; big moves accelerate and settle.
-  const far = Math.hypot(...a.p.map((v, q) => v - b.p[q])) + Math.hypot(...a.t.map((v, q) => v - b.t[q]));
-  const k = interpolate(f, [a.f, b.f], [0, 1], {
-    easing: far / (b.f - a.f) < 0.09 ? linear : ease,
-  });
-  const mix = (u: V3, v: V3) => u.map((q, n) => q + (v[n] - q) * k) as V3;
-  return { p: mix(a.p, b.p), t: mix(a.t, b.t), fov: a.fov + (b.fov - a.fov) * k };
-};
-
-const cam = new THREE.PerspectiveCamera();
-const tmp = new THREE.Vector3();
-
-export const aim = (camera: THREE.PerspectiveCamera, f: number) => {
-  const c = cameraAt(f);
-  camera.position.set(...c.p);
-  camera.up.set(0, 1, 0);
-  camera.fov = c.fov;
-  camera.aspect = W / H;
-  camera.near = 1;
-  camera.far = 600;
-  camera.lookAt(...c.t);
-  camera.updateProjectionMatrix();
-  camera.updateMatrixWorld(true);
-};
-
-/** Returns a projector for one frame: world centimetres to pixels. */
-export const projector = (f: number) => {
-  aim(cam, f);
-  const m = new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
-  return (x: number, y: number, z: number): [number, number] => {
-    tmp.set(x, y, z).applyMatrix4(m);
-    return [((tmp.x + 1) / 2) * W, ((1 - tmp.y) / 2) * H];
-  };
-};
+export const { cameraAt, aim, projector } = makeCamera(SHOTS, { width: W, height: H, near: 1, far: 600 });
