@@ -48,7 +48,7 @@ export const Hook: React.FC = () => {
 
 const WORDS = [
   { l: "C", en: "omputer", vi: "máy tính", k: 0.78 },
-  { l: "N", en: "umerical", vi: "bằng số", k: 0.56 },
+  { l: "N", en: "umerical", vi: "bằng số", k: 0.49 },
   { l: "C", en: "ontrol", vi: "điều khiển", k: 0.36 },
 ];
 

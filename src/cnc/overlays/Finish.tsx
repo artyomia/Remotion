@@ -83,10 +83,10 @@ export const End: React.FC = () => {
         <div style={rise(f, at("e2", 4), Infinity, 40)}>
           <Heading size={196} style={{ lineHeight: 1 }}>CNC</Heading>
         </div>
-        <div style={rise(f, within("e2", 0.44), Infinity, 40)}>
+        <div style={rise(f, within("e2", 0.54), Infinity, 40)}>
           <Heading size={104} style={{ marginTop: 26 }}>Biến con số<br />thành chuyển động</Heading>
         </div>
-        <div style={{ marginTop: 44, display: "flex", gap: 46, opacity: presence(f, within("e2", 0.5)) }}>
+        <div style={{ marginTop: 44, display: "flex", gap: 46, opacity: presence(f, within("e2", 0.62)) }}>
           {(["x", "y", "z"] as const).map((a) => (
             <div key={a} style={{ fontSize: 76, fontWeight: 700, lineHeight: 1, display: "flex", gap: 16, width: 226 }}>
               <span style={{ fontFamily: SANS, color: AXIS[a] }}>{a.toUpperCase()}</span>

@@ -12,7 +12,7 @@ All on-screen copy is Vietnamese.
 | `PADBrandDebut`         | 1920x1080 | 30  | 1350   | 45 s   | Brand identity film (guideline walkthrough) |
 | `PADBrandDebutVertical` | 1080x1920 | 30  | 1350   | 45 s   | Same, vertical |
 | `PADLogoDebut`          | 1080x1920 | 30  | 900    | 30 s   | 3D style prototype (scenes 4 to 6 only) |
-| `CncExplainer`          | 1920x1080 | 30  | 3171   | 106 s  | Unbranded explainer: how a CNC machine works (3D, Vietnamese narration) |
+| `CncExplainer`          | 1920x1080 | 30  | 3394   | 113 s  | Unbranded explainer: how a CNC machine works (3D, Vietnamese narration) |
 
 Both compositions use the same scenes. Every scene reads the frame size with
 `useVideoConfig()` and switches to a vertical layout (60px margins instead of 120px).
@@ -217,7 +217,9 @@ npx remotion render CncExplainer out/cnc-no-subs.mp4 --props='{"subtitles":false
 | Path | Content |
 | --- | --- |
 | `scripts/cnc/script.json` | Narration text, one entry per line |
-| `scripts/cnc/voice.py` | Generates `public/cnc/vo/` and `src/cnc/voice.json` with Piper (free, offline) |
+| `scripts/cnc/takes/`, `takes.json` | The narration as recorded: two long takes and where each line starts and ends |
+| `scripts/cnc/voice_takes.py` | Cuts the takes into `public/cnc/vo/` and writes `src/cnc/voice.json` |
+| `scripts/cnc/voice.py` | Alternative: a free offline voice (Piper) |
 | `scripts/cnc/sfx.py` | Synthesizes the music bed and effects in `public/cnc/sfx/` |
 | `src/cnc/timeline.ts` | Turns the measured voice lengths into cue frames; a new voice retimes the film |
 | `src/cnc/toolpath.ts` | The part, the tool path and its G-code |
@@ -226,8 +228,9 @@ npx remotion render CncExplainer out/cnc-no-subs.mp4 --props='{"subtitles":false
 | `src/cnc/three/`, `src/cnc/overlays/` | 3D machine, on-screen text and diagrams |
 | `public/cnc/recap-*.jpg` | Stills from the film for the closing recap |
 
-Voice: Piper `vi_VN-vais1000-medium`. Its VAIS-1000 training data is licensed
-CC BY 4.0, so credit "VAIS-1000 (CC BY 4.0)" when publishing with this voice.
+Voice: ElevenLabs, preset "Julian", generated through Higgsfield. It is an AI
+voice, so follow each platform's rules on labelling AI content. If you switch to
+the Piper voice instead, credit "VAIS-1000 (CC BY 4.0)" when publishing.
 Music and effects are generated from scratch and need no licence.
 
 With software WebGL, each browser renders 3D on about one CPU core. Rendering

@@ -162,15 +162,15 @@ export const Code: React.FC = () => {
             })}
             <Cased points={[G(0, 0), G(120, 0)]} color={AXIS.x} w={7} casing={3} />
             <Cased points={[G(0, 0), G(0, 80)]} color={AXIS.y} w={7} casing={3} />
-            <g opacity={cue(0.34)}>
+            <g opacity={cue(0.35)}>
               <polyline points={pts([G(EX.x1, 0), G(EX.x1, EX.y1)])} fill="none" stroke={AXIS.x} strokeWidth={6} strokeDasharray="4 14" strokeLinecap="round" />
               <Ruler p={G(EX.x1, 0)} dx={0} dy={58} color={AXIS.x} text="40" />
             </g>
-            <g opacity={cue(0.46)}>
+            <g opacity={cue(0.56)}>
               <polyline points={pts([G(0, EX.y1), G(EX.x1, EX.y1)])} fill="none" stroke={AXIS.y} strokeWidth={6} strokeDasharray="4 14" strokeLinecap="round" />
               <Ruler p={G(0, EX.y1)} dx={-50} dy={16} color={AXIS.y} text="25" />
             </g>
-            <circle cx={G(EX.x1, EX.y1)[0]} cy={G(EX.x1, EX.y1)[1]} r={17} fill="#fff" stroke={C.ink} strokeWidth={7} opacity={cue(0.34)} />
+            <circle cx={G(EX.x1, EX.y1)[0]} cy={G(EX.x1, EX.y1)[1]} r={17} fill="#fff" stroke={C.ink} strokeWidth={7} opacity={cue(0.35)} />
             <Cased points={[G(EX.x0, EX.y0), G(r.x, r.y)]} color="#e08600" w={9} />
           </Svg>
           <Panel style={{ left: 1130, top: 96, width: 700, opacity: ex, padding: "44px 48px 40px" }}>
@@ -179,9 +179,9 @@ export const Code: React.FC = () => {
               line={{ tokens: [{ t: "G1" }, { t: "X40", axis: "x" }, { t: "Y25", axis: "y" }, { t: "F600" }] }}
             />
             <Row k={cue(0.2)} code="G1" text="cắt thẳng" />
-            <Row k={cue(0.34)} code="X40" text="ngang 40 mm" color={C.xOnDark} />
-            <Row k={cue(0.46)} code="Y25" text="dọc 25 mm" color={C.yOnDark} />
-            <Row k={cue(0.68)} code="F600" text="600 mm mỗi phút" />
+            <Row k={cue(0.35)} code="X40" text="ngang 40 mm" color={C.xOnDark} />
+            <Row k={cue(0.56)} code="Y25" text="dọc 25 mm" color={C.yOnDark} />
+            <Row k={cue(0.76)} code="F600" text="600 mm mỗi phút" />
           </Panel>
         </>
       ) : null}

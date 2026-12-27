@@ -64,14 +64,14 @@ const CUES: Cue[] = [
     f: Math.round(at("c3", 6) + (i / 12) * (at("c4") - at("c3") - 30)),
     v: 0.24,
   })),
-  { name: "pop", f: within("c4", 0.34), v: 0.26 },
-  { name: "pop", f: within("c4", 0.46), v: 0.26 },
-  { name: "pop", f: within("c4", 0.68), v: 0.26 },
+  { name: "pop", f: within("c4", 0.35), v: 0.26 },
+  { name: "pop", f: within("c4", 0.56), v: 0.26 },
+  { name: "pop", f: within("c4", 0.76), v: 0.26 },
   { name: "chime", f: EX.to, v: 0.28 },
   { name: "whoosh", f: at("d1", -14), v: 0.25 },
   { name: "pop", f: at("d2", 2), v: 0.26 },
-  { name: "pop", f: within("d2", 0.8), v: 0.26 },
-  { name: "pop", f: within("d3", 0.28), v: 0.26 },
+  { name: "pop", f: within("d2", 0.76), v: 0.26 },
+  { name: "pop", f: within("d3", 0.25), v: 0.26 },
   { name: "pop", f: within("d3", 0.72), v: 0.26 },
   { name: "whoosh", f: at("d4", -8), v: 0.2 },
   { name: "chime", f: part("d5", 1) + 34, v: 0.3 },
@@ -80,7 +80,7 @@ const CUES: Cue[] = [
   { name: "whoosh", f: at("r2", -6), v: 0.35 },
   ...[0, 1, 2, 3].map((i) => ({ name: "pop", f: i ? part("e1", i) - 5 : S.end + 1, v: 0.36 })),
   { name: "whoosh", f: at("e2", -8), v: 0.28 },
-  { name: "chime", f: within("e2", 0.5), v: 0.36 },
+  { name: "chime", f: within("e2", 0.62), v: 0.36 },
 ];
 
 /** Cutting noise under a shot, with short fades so cuts do not click. */
