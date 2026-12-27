@@ -180,12 +180,17 @@ export const Subtitles: React.FC<{ f: number }> = ({ f }) => {
   const line = LINES.find((l, i) => f >= l.from - 3 && f < Math.min(l.to + 14, (LINES[i + 1]?.from ?? 1e9) - 3));
   if (!line) return null;
   return (
-    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 52 }}>
-      <div style={{ maxWidth: 1500, textAlign: "center", textWrap: "balance", lineHeight: "62px" }}>
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 51 }}>
+      {/* Line height equals the pill height, so two lines meet without overlapping. */}
+      <div
+        style={{
+          maxWidth: 1500, textAlign: "center", textWrap: "balance",
+          fontFamily: SANS, fontWeight: 500, fontSize: 40, lineHeight: "79px",
+        }}
+      >
         <span
           style={{
-            background: "rgba(21,25,27,0.9)", color: "#fff", fontFamily: SANS, fontWeight: 500,
-            fontSize: 40, padding: "7px 24px 9px", borderRadius: 10,
+            background: "rgba(21,25,27,0.9)", color: "#fff", padding: "7px 24px 9px", borderRadius: 10,
             boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone",
           }}
         >

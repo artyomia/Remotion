@@ -55,7 +55,7 @@ export const Cut: React.FC = () => {
             if (n < 0 || n >= CODE.length) return null;
             const y = ROW * 3.5 + (n - cur - frac) * ROW;
             return (
-              <div key={n} style={{ position: "absolute", left: 40, top: y, height: ROW, display: "flex", alignItems: "center", opacity: n === cur ? 1 : 0.5 }}>
+              <div key={n} style={{ position: "absolute", left: 40, top: y, height: ROW, display: "flex", alignItems: "center", opacity: n === Math.round(cur + frac) ? 1 : 0.5 }}>
                 <CodeText line={CODE[n]} size={38} />
               </div>
             );

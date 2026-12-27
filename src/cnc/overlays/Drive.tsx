@@ -42,7 +42,7 @@ export const DriveScene: React.FC = () => {
   return (
     <AbsoluteFill>
       <Pin f={f} from={at("d2", 2)} to={at("d3", -4)} at={ctrl} label={[ctrl[0] + 30, ctrl[1] - 90]} text="Bộ điều khiển" />
-      <Pin f={f} from={within("d2", 0.8)} to={at("d3", 16)} at={motor} label={[motor[0] + 40, motor[1] - 150]} text="Động cơ" color={C.x} />
+      <Pin f={f} from={within("d2", 0.8)} to={at("d3", 16)} at={motor} label={[motor[0] - 30, motor[1] - 170]} text="Động cơ" color={C.x} />
       <Pin f={f} from={within("d3", 0.28)} to={at("d4", -4)} at={screw} label={[screw[0] + 60, screw[1] - 250]} text="Trục vít" />
       <Pin f={f} from={within("d3", 0.72)} to={at("d4", -4)} at={table} label={[table[0] - 260, table[1] - 230]} text="Bàn máy" color={C.x} />
 
@@ -72,7 +72,7 @@ export const DriveScene: React.FC = () => {
           </Svg>
           <div
             style={{
-              position: "absolute", left: a[0] + 28, top: a[1] - 300, opacity: close, fontFamily: SANS, fontWeight: 700,
+              position: "absolute", left: a[0] - 56, top: a[1] - 300, opacity: close, fontFamily: SANS, fontWeight: 700,
               color: C.x, lineHeight: 1, translate: "-100% 0px", whiteSpace: "nowrap",
             }}
           >
