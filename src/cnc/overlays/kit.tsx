@@ -181,7 +181,7 @@ export const Subtitles: React.FC<{ f: number }> = ({ f }) => {
   if (!line) return null;
   return (
     <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 52 }}>
-      <div style={{ maxWidth: 1240, textAlign: "center", textWrap: "balance", lineHeight: "62px" }}>
+      <div style={{ maxWidth: 1500, textAlign: "center", textWrap: "balance", lineHeight: "62px" }}>
         <span
           style={{
             background: "rgba(21,25,27,0.9)", color: "#fff", fontFamily: SANS, fontWeight: 500,

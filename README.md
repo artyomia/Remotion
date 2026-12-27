@@ -12,6 +12,7 @@ All on-screen copy is Vietnamese.
 | `PADBrandDebut`         | 1920x1080 | 30  | 1350   | 45 s   | Brand identity film (guideline walkthrough) |
 | `PADBrandDebutVertical` | 1080x1920 | 30  | 1350   | 45 s   | Same, vertical |
 | `PADLogoDebut`          | 1080x1920 | 30  | 900    | 30 s   | 3D style prototype (scenes 4 to 6 only) |
+| `CncExplainer`          | 1920x1080 | 30  | 3171   | 106 s  | Unbranded explainer: how a CNC machine works (3D, Vietnamese narration) |
 
 Both compositions use the same scenes. Every scene reads the frame size with
 `useVideoConfig()` and switches to a vertical layout (60px margins instead of 120px).
@@ -202,6 +203,36 @@ npx remotion render PADLogoDebut out/debut-prototype.mp4 --frames=210-389
 | `public/debut/sfx/` | PLACEHOLDER sound effects, synthesized; replace with a licensed pack using the same names |
 
 The 3D renders need WebGL; `remotion.config.ts` sets the `angle` OpenGL renderer.
+
+## CNC explainer (`CncExplainer`)
+
+"Máy CNC hoạt động thế nào?" One 3D milling machine, one real tool path, and a
+Vietnamese narration that drives the timing.
+
+```console
+npx remotion render CncExplainer out/cnc-16x9.mp4
+npx remotion render CncExplainer out/cnc-no-subs.mp4 --props='{"subtitles":false}'
+```
+
+| Path | Content |
+| --- | --- |
+| `scripts/cnc/script.json` | Narration text, one entry per line |
+| `scripts/cnc/voice.py` | Generates `public/cnc/vo/` and `src/cnc/voice.json` with Piper (free, offline) |
+| `scripts/cnc/sfx.py` | Synthesizes the music bed and effects in `public/cnc/sfx/` |
+| `src/cnc/timeline.ts` | Turns the measured voice lengths into cue frames; a new voice retimes the film |
+| `src/cnc/toolpath.ts` | The part, the tool path and its G-code |
+| `src/cnc/rig.ts` | Machine position at every frame |
+| `src/cnc/camera.ts` | Shots, and the projection that pins labels to the 3D scene |
+| `src/cnc/three/`, `src/cnc/overlays/` | 3D machine, on-screen text and diagrams |
+| `public/cnc/recap-*.jpg` | Stills from the film for the closing recap |
+
+Voice: Piper `vi_VN-vais1000-medium`. Its VAIS-1000 training data is licensed
+CC BY 4.0, so credit "VAIS-1000 (CC BY 4.0)" when publishing with this voice.
+Music and effects are generated from scratch and need no licence.
+
+With software WebGL, each browser renders 3D on about one CPU core. Rendering
+separate `--frames` ranges side by side and joining them is much faster than
+raising `--concurrency`.
 
 ## License
 

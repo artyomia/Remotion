@@ -9,9 +9,9 @@ import { EX, POINTS, ramp, rigAt, SWAP } from "./rig";
 import type { AxisName } from "./theme";
 import { at, CNC_DURATION, end, LINES, part, S, within } from "./timeline";
 
-const VOICE = 1;
-const BED_OPEN = 0.5;
-const BED_DUCKED = 0.17;
+const VOICE = 1.4;
+const BED_OPEN = 0.4;
+const BED_DUCKED = 0.15;
 
 const sfx = (name: string) => staticFile(`cnc/sfx/${name}.mp3`);
 

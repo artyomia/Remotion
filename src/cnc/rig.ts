@@ -78,7 +78,7 @@ export const SWAP = within("w3", 0.24);
 export const POINTS = [
   { f: at("a5", 34), x: 40, y: 25, z: 5 },
   { f: within("a5", 0.74), x: 95, y: 60, z: 20 },
-  { f: end("a5", 26), x: 70, y: 15, z: 0 },
+  { f: end("a5", 14), x: 70, y: 15, z: 0 },
 ];
 
 /** The example move, in G-code coordinates. */

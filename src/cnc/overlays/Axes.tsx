@@ -52,8 +52,8 @@ export const Axes: React.FC = () => {
               <Arrow a={ends[a][0]} b={ends[a][1]} color={AXIS[a]} toA={v[a] < 0 ? s : 0} toB={v[a] > 0 ? s : 0} />
               {all > 0 && f < at("a2", -2) ? (
                 <text
-                  x={ends[a][1][0] + (a === "z" ? 64 : a === "x" ? 78 : 66)}
-                  y={ends[a][1][1] + (a === "z" ? 10 : a === "x" ? 84 : 30)}
+                  x={ends[a][a === "x" ? 0 : 1][0] + (a === "x" ? -84 : 66)}
+                  y={ends[a][a === "x" ? 0 : 1][1] + (a === "z" ? 10 : 32)}
                   fontFamily={SANS} fontWeight={700} fontSize={96} fill={AXIS[a]}
                   stroke="#fff" strokeWidth={12} paintOrder="stroke" textAnchor="middle"
                 >
