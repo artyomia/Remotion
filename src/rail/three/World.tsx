@@ -5,8 +5,8 @@ import React, { useLayoutEffect } from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import * as THREE from "three";
 import { Lights, Studio, useMats } from "../../cnc/three/kit";
-import { aim } from "../camera";
-import { night } from "../story";
+import { aim, brandAim } from "../camera";
+import { night, UNSCAN } from "../story";
 import { R } from "../theme";
 import { H, S, W } from "../timeline";
 import { Car } from "./Car";
@@ -16,9 +16,9 @@ import { Mill } from "./Mill";
 import { Rough } from "./Rough";
 import { Section } from "./Section";
 
-const Camera: React.FC<{ frame: number }> = ({ frame }) => {
+const Camera: React.FC<{ frame: number; brand: boolean }> = ({ frame, brand }) => {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
-  useLayoutEffect(() => aim(camera, frame), [camera, frame]);
+  useLayoutEffect(() => (brand ? brandAim : aim)(camera, frame), [camera, frame, brand]);
   return null;
 };
 
@@ -39,7 +39,7 @@ const LOOK: Record<string, Look> = {
   fit: { focus: [0, 5, 0], span: 21 },
 };
 
-const Content: React.FC<{ frame: number }> = ({ frame }) => {
+const Content: React.FC<{ frame: number; brand: boolean }> = ({ frame, brand }) => {
   const mats = useMats();
   const scene =
     frame < S.lathe || frame >= S.back ? "car"
@@ -51,11 +51,12 @@ const Content: React.FC<{ frame: number }> = ({ frame }) => {
   return (
     <>
       <Studio />
-      <Camera frame={frame} />
+      <Camera frame={frame} brand={brand} />
       <ambientLight intensity={0.7} />
-      <Lights focus={look.focus} span={look.span} />
+      {/* The closing shot of the brand version is wider, so shadows reach further. */}
+      <Lights focus={look.focus} span={brand && frame > UNSCAN.from - 6 ? 118 : look.span} />
       <Floor opacity={0.3 * (1 - night(frame))} />
-      {scene === "car" ? <Car frame={frame} /> : null}
+      {scene === "car" ? <Car frame={frame} more={brand} /> : null}
       {scene === "lathe" ? <Lathe frame={frame} mats={mats} /> : null}
       {scene === "mill" ? <Mill frame={frame} mats={mats} /> : null}
       {scene === "section" ? <Section frame={frame} mats={mats} /> : null}
@@ -65,7 +66,7 @@ const Content: React.FC<{ frame: number }> = ({ frame }) => {
   );
 };
 
-export const World: React.FC = () => {
+export const World: React.FC<{ brand: boolean }> = ({ brand }) => {
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: `linear-gradient(180deg, ${R.dayTop} 0%, ${R.dayBottom} 72%)` }}>
@@ -77,7 +78,7 @@ export const World: React.FC = () => {
         gl={{ antialias: true, alpha: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.02 }}
         camera={{ fov: 30, near: 1, far: 900 }}
       >
-        <Content frame={frame} />
+        <Content frame={frame} brand={brand} />
       </ThreeCanvas>
     </AbsoluteFill>
   );

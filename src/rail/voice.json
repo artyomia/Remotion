@@ -223,5 +223,33 @@
       0.0,
       1.99
     ]
+  },
+  {
+    "id": "b1",
+    "scene": "brand",
+    "text": "Trans Machine makes rail parts to your drawing.",
+    "seconds": 2.41,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "b2",
+    "scene": "brand",
+    "text": "We cut them, measure them, and stock them in North Carolina.",
+    "seconds": 3.35,
+    "parts": [
+      0.0,
+      0.88
+    ]
+  },
+  {
+    "id": "b3",
+    "scene": "brand",
+    "text": "Send us a drawing, and we'll get you a quote.",
+    "seconds": 2.1,
+    "parts": [
+      0.0
+    ]
   }
 ]

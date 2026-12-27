@@ -5,7 +5,7 @@
 import { useThree } from "@react-three/fiber";
 import React, { useMemo } from "react";
 import * as THREE from "three";
-import { glow, home, type Kind, lift, night, ramp, scanX, settle, trainX } from "../story";
+import { glow, GO, home, type Kind, lift, night, ramp, scanX, settle, trainX } from "../story";
 import { R } from "../theme";
 import { S } from "../timeline";
 import { box, cyl, type Geo, merge, noiseTexture, polygon, slab, turned, worldUv } from "./geo";
@@ -166,7 +166,8 @@ export const HERO = 0;
 
 const cube = new THREE.BoxGeometry(1, 1, 1);
 
-export const Car: React.FC<{ frame: number }> = ({ frame }) => {
+/** `more` adds cars behind the hero car, for a longer closing shot. */
+export const Car: React.FC<{ frame: number; more?: boolean }> = ({ frame, more = false }) => {
   const gl = useThree((s) => s.gl);
   gl.localClippingEnabled = true;
   const g = useMemo(() => {
@@ -299,7 +300,7 @@ export const Car: React.FC<{ frame: number }> = ({ frame }) => {
         ) : null}
       </group>
       {dark < 0.98
-        ? [-1, 1].map((s) => (
+        ? (more && frame > GO ? [-5, -4, -3, -2, -1, 1] : [-1, 1]).map((s) => (
             <OtherCar key={s} x={shift + s * CAR_PITCH} show={1 - dark} geo={g} angle={wheelAngle} />
           ))
         : null}

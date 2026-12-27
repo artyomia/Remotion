@@ -22,5 +22,8 @@
   {"id": "p3", "scene": "fit", "text": "Cut it to size, and it slides right in."},
   {"id": "f1", "scene": "back", "text": "Now, put everything back."},
   {"id": "f2", "scene": "back", "text": "Turned parts. Milled parts. Castings and forgings, finished where they fit."},
-  {"id": "f3", "scene": "back", "text": "You'd never know they were there. But they're why it rolls."}
+  {"id": "f3", "scene": "back", "text": "You'd never know they were there. But they're why it rolls."},
+  {"id": "b1", "scene": "brand", "text": "Trans Machine makes rail parts to your drawing."},
+  {"id": "b2", "scene": "brand", "text": "We cut them, measure them, and stock them in North Carolina."},
+  {"id": "b3", "scene": "brand", "text": "Send us a drawing, and we'll get you a quote."}
 ]

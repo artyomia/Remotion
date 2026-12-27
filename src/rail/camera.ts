@@ -1,7 +1,7 @@
 /** Every shot of the railway film. How shots move is in lib/shots.ts. */
 import { makeCamera, type Shot } from "../lib/shots";
 import { CROSS, DRILL_CUT, GO, JOB, LIFT, SCAN, T_DONE } from "./story";
-import { at, end, H, part, RAIL_DURATION, S, W, within } from "./timeline";
+import { at, BRAND, end, H, part, RAIL_DURATION, S, W, within } from "./timeline";
 
 export const SHOTS: Shot[] = [
   // Trackside, then up to a three-quarter view for the scan.
@@ -59,4 +59,13 @@ export const SHOTS: Shot[] = [
   { f: RAIL_DURATION, p: [34, 9, 114], t: [4, 17.5, 0], fov: 33 },
 ];
 
-export const { cameraAt, aim, projector } = makeCamera(SHOTS, { width: W, height: H, near: 1, far: 900, drift: 0.12 });
+const LENS = { width: W, height: H, near: 1, far: 900, drift: 0.12 };
+export const { aim, projector } = makeCamera(SHOTS, LENS);
+
+/** Trans Machine version: the last shot pulls up, leaving sky for the logo above the train. */
+export const brandAim = makeCamera([
+  ...SHOTS.slice(0, -1),
+  { f: end("f3", -14), p: [38, 11.6, 113], t: [3, 16.6, 0], fov: 33 },
+  { f: BRAND.at("b1", -4), p: [26, 15, 152], t: [4, 37.5, 0], fov: 36 },
+  { f: BRAND.duration, p: [14, 14, 154], t: [4, 37.5, 0], fov: 36 },
+], LENS).aim;

@@ -14,6 +14,7 @@ All on-screen copy is Vietnamese.
 | `PADLogoDebut`          | 1080x1920 | 30  | 900    | 30 s   | 3D style prototype (scenes 4 to 6 only) |
 | `CncExplainer`          | 1920x1080 | 30  | 3394   | 113 s  | Unbranded explainer: how a CNC machine works (3D, Vietnamese narration) |
 | `RailExplainer`         | 1920x1080 | 30  | 3396   | 113 s  | Unbranded explainer: CNC machining for rail (3D, English narration) |
+| `RailExplainerTransMachine` | 1920x1080 | 30 | 3686 | 123 s | Same film with the Trans Machine logo, closing lines and contact card |
 
 Both compositions use the same scenes. Every scene reads the frame size with
 `useVideoConfig()` and switches to a vertical layout (60px margins instead of 120px).
@@ -261,6 +262,14 @@ npx remotion render RailExplainer out/rail-no-subs.mp4 --props='{"subtitles":fal
 | `src/rail/camera.ts` | Shots |
 | `src/rail/three/`, `src/rail/overlays/` | 3D scenes and on-screen text |
 | `src/lib/narration.ts`, `src/lib/shots.ts` | Timing and camera helpers shared with `CncExplainer` |
+
+### Trans Machine version
+
+`RailExplainerTransMachine` is the same film with `brand: true`: the logo over the
+opening shot, three closing lines and a contact card while the train rolls past.
+Every claim on the card comes from the company's own rail page and contact page
+and lives in `src/rail/brand.ts`. The logo in `public/rail/` belongs to Trans
+Machine Technologies.
 
 Same voice and credits as above. The models are illustrative, not drawings of a
 specific product. "0.001 in" is a common order of size for bearing seats, not a

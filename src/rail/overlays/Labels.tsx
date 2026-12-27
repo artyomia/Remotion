@@ -204,7 +204,8 @@ const End: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
-export const Labels: React.FC = () => {
+/** `title` shows the closing title; the brand version has its own ending. */
+export const Labels: React.FC<{ title: boolean }> = ({ title }) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill>
@@ -214,7 +215,7 @@ export const Labels: React.FC = () => {
       {f >= S.section && f < S.rough ? <Passages f={f} /> : null}
       {f >= S.rough && f < S.fit ? <Blanks f={f} /> : null}
       {f >= S.fit && f < S.back ? <Pins f={f} /> : null}
-      {f >= S.back ? <><Recap f={f} /><End f={f} /></> : null}
+      {f >= S.back ? <><Recap f={f} />{title ? <End f={f} /> : null}</> : null}
     </AbsoluteFill>
   );
 };

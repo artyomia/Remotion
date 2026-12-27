@@ -129,7 +129,7 @@ def pluck(freq, sec=1.5):
     return fade(x, 0.002, 0.1)
 
 
-def bed(bars=52):
+def bed(bars=56):
     """Fingerpicked strings over a brushed train beat, 104 bpm in G."""
     total = int((bars * 4 * BEAT + 2) * SR)
     dry = np.zeros((2, total))
@@ -201,3 +201,4 @@ if __name__ == "__main__":
     save("clink", metal([1180, 2630, 4120], 17, 0.4), 0.6)
     save("slide", slide(), 0.7)
     save("bed", bed(), 0.85)
+    save("leave-long", leave(18.0), 0.8)

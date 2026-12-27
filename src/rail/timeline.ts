@@ -15,12 +15,16 @@ const GAP: Record<string, number> = {
   c1: 1.7, c2: 0.45, c3: 0.6, c4: 1.1,
   p1: 1.2, p2: 0.6, p3: 0.8,
   f1: 1.2, f2: 1.9, f3: 0.9,
+  b1: 1.7, b2: 0.45, b3: 0.65,
 };
 
-const film = narrate(voice, GAP, FPS, 4.6);
+const film = narrate(voice.filter((v) => v.scene !== "brand"), GAP, FPS, 4.6);
 export const LINES = film.lines;
 export const RAIL_DURATION = film.duration;
 export const { at, end, within, part } = film;
+
+/** The Trans Machine version adds three closing lines; everything before is identical. */
+export const BRAND = narrate(voice, GAP, FPS, 3.6);
 
 /** Scene boundaries. Cuts sit just before the first word of the next scene. */
 export const S = {

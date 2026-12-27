@@ -9,7 +9,7 @@ import { DEBUT_DURATION, DEBUT_FPS } from "./debut/config";
 import { PADLogoDebut } from "./debut/PADLogoDebut";
 import { PADDebutFilm } from "./film/PADDebutFilm";
 import { RailExplainer } from "./rail/RailExplainer";
-import { FPS as RAIL_FPS, RAIL_DURATION } from "./rail/timeline";
+import { BRAND, FPS as RAIL_FPS, RAIL_DURATION } from "./rail/timeline";
 import { PADSocialDebut } from "./social/PADSocialDebut";
 import { SOCIAL_DURATION, SOCIAL_FPS } from "./social/timeline";
 
@@ -32,8 +32,17 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="RailExplainer"
         component={RailExplainer}
-        defaultProps={{ subtitles: true }}
+        defaultProps={{ subtitles: true, brand: false }}
         durationInFrames={RAIL_DURATION}
+        fps={RAIL_FPS}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="RailExplainerTransMachine"
+        component={RailExplainer}
+        defaultProps={{ subtitles: true, brand: true }}
+        durationInFrames={BRAND.duration}
         fps={RAIL_FPS}
         width={1920}
         height={1080}

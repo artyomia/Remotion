@@ -6,8 +6,9 @@ import { Audio } from "@remotion/media";
 import React from "react";
 import { Sequence, staticFile } from "remotion";
 import { ducking } from "../lib/narration";
+import { BRAND_CUE } from "./brand";
 import { AIR, CROSS, cutterBusy, FIT, GO, JOB, latheAt, LIFT, millAt, OPEN, ramp, RETURN, SCAN, UNSCAN } from "./story";
-import { at, end, LINES, part, RAIL_DURATION, S, within } from "./timeline";
+import { at, BRAND, end, LINES, part, RAIL_DURATION, S, within } from "./timeline";
 
 const VOICE = 1.2;
 const BED_OPEN = 0.34;
@@ -16,14 +17,15 @@ const BED_DUCKED = 0.13;
 const own = (name: string) => staticFile(`rail/sfx/${name}.mp3`);
 const shared = (name: string) => staticFile(`cnc/sfx/${name}.mp3`);
 
-const DUCK = ducking(LINES, RAIL_DURATION, BED_DUCKED, BED_OPEN);
-const clampFrame = (f: number) => Math.max(0, Math.min(RAIL_DURATION - 1, f));
-/** 1 while someone is talking, 0 in the gaps. */
-const speaking = (f: number) => 1 - (DUCK[clampFrame(f)] - BED_DUCKED) / (BED_OPEN - BED_DUCKED);
-const bedVolume = (f: number) => {
-  const i = clampFrame(f);
-  return DUCK[i] * ramp(i, 0, 14) * (1 - ramp(i, RAIL_DURATION - 60, RAIL_DURATION - 3));
+// Up to the last shared line both versions are identical, so one table serves both.
+const DUCK = ducking(BRAND.lines, BRAND.duration, BED_DUCKED, BED_OPEN);
+const DUCK_PLAIN = ducking(LINES, RAIL_DURATION, BED_DUCKED, BED_OPEN);
+const level = (f: number, brand: boolean) => {
+  const table = brand ? DUCK : DUCK_PLAIN;
+  return table[Math.max(0, Math.min(table.length - 1, f))];
 };
+/** 1 while someone is talking, 0 in the gaps. */
+const speaking = (f: number, brand = false) => 1 - (level(f, brand) - BED_DUCKED) / (BED_OPEN - BED_DUCKED);
 
 type Span = { from: number; to: number };
 /** Runs of frames where something is true, joined across short gaps. */
@@ -91,33 +93,45 @@ const CUES: Cue[] = [
   ...[0, 1, 2].map((i) => pop(part("f2", i) - 3, 0.34)),
   { src: own("scan"), f: UNSCAN.from - 4, v: 0.4 },
   { src: own("hiss"), f: GO - 6, v: 0.26 },
-  { src: shared("chime"), f: Math.max(GO + 30, end("f3", 4)), v: 0.36 },
+];
+const ENDING: Cue[] = [{ src: shared("chime"), f: Math.max(GO + 30, end("f3", 4)), v: 0.36 }];
+const BRAND_ENDING: Cue[] = [
+  whoosh(end("f3", -6), 0.34),
+  { src: shared("chime"), f: BRAND_CUE.logo + 4, v: 0.36 },
+  ...BRAND_CUE.steps.map((f) => pop(f, 0.3)),
+  { src: shared("chime"), f: BRAND_CUE.contact + 2, v: 0.32 },
 ];
 
-export const SoundTrack: React.FC = () => (
-  <>
-    {LINES.map((l) => (
-      <Sequence key={l.id} name={`Voice ${l.id}`} from={l.from} durationInFrames={l.to - l.from + 8} layout="none">
-        <Audio src={staticFile(`rail/vo/${l.id}.mp3`)} volume={VOICE} />
+export const SoundTrack: React.FC<{ brand: boolean }> = ({ brand }) => {
+  const duration = brand ? BRAND.duration : RAIL_DURATION;
+  return (
+    <>
+      {(brand ? BRAND.lines : LINES).map((l) => (
+        <Sequence key={l.id} name={`Voice ${l.id}`} from={l.from} durationInFrames={l.to - l.from + 8} layout="none">
+          <Audio src={staticFile(`rail/vo/${l.id}.mp3`)} volume={VOICE} />
+        </Sequence>
+      ))}
+      <Sequence name="Music" durationInFrames={duration} layout="none">
+        <Audio src={own("bed")} volume={(f) => level(f, brand) * ramp(f, 0, 14) * (1 - ramp(f, duration - 60, duration - 3))} />
       </Sequence>
-    ))}
-    <Sequence name="Music" durationInFrames={RAIL_DURATION} layout="none">
-      <Audio src={own("bed")} volume={bedVolume} />
-    </Sequence>
-    <Sequence name="Train arrives" durationInFrames={S.lathe} layout="none">
-      <Audio src={own("arrive")} volume={(f) => 0.55 * (1 - 0.6 * speaking(f))} />
-    </Sequence>
-    <Sequence name="Train leaves" from={GO} layout="none">
-      <Audio src={own("leave")} volume={(f) => 0.6 * (1 - 0.6 * speaking(GO + f)) * (1 - ramp(GO + f, RAIL_DURATION - 40, RAIL_DURATION - 2))} />
-    </Sequence>
-    {TURNING.map((s) => <Steady key={s.from} {...s} src={own("lathe")} level={0.3} />)}
-    {MILLING.map((s) => <Steady key={s.from} {...s} src={shared("cutting")} level={0.28} />)}
-    <Steady from={AIR.from} to={AIR.from + 32} src={own("air")} level={0.2} />
-    <Steady from={AIR.hit + 6} to={S.rough - 4} src={own("air")} level={0.42} />
-    {CUES.map((c, i) => (
-      <Sequence key={i} name="Effect" from={c.f} durationInFrames={72} layout="none">
-        <Audio src={c.src} volume={c.v} />
+      <Sequence name="Train arrives" durationInFrames={S.lathe} layout="none">
+        <Audio src={own("arrive")} volume={(f) => 0.55 * (1 - 0.6 * speaking(f))} />
       </Sequence>
-    ))}
-  </>
-);
+      <Sequence name="Train leaves" from={GO} layout="none">
+        <Audio
+          src={own(brand ? "leave-long" : "leave")}
+          volume={(f) => (brand ? 0.6 - 0.3 * ramp(f, 60, 150) : 0.6) * (1 - 0.6 * speaking(GO + f, brand)) * (1 - ramp(GO + f, duration - 40, duration - 2))}
+        />
+      </Sequence>
+      {TURNING.map((s) => <Steady key={s.from} {...s} src={own("lathe")} level={0.3} />)}
+      {MILLING.map((s) => <Steady key={s.from} {...s} src={shared("cutting")} level={0.28} />)}
+      <Steady from={AIR.from} to={AIR.from + 32} src={own("air")} level={0.2} />
+      <Steady from={AIR.hit + 6} to={S.rough - 4} src={own("air")} level={0.42} />
+      {[...CUES, ...(brand ? BRAND_ENDING : ENDING)].map((c, i) => (
+        <Sequence key={i} name="Effect" from={c.f} durationInFrames={72} layout="none">
+          <Audio src={c.src} volume={c.v} />
+        </Sequence>
+      ))}
+    </>
+  );
+};

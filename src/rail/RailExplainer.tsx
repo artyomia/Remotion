@@ -6,29 +6,39 @@
 import React from "react";
 import { AbsoluteFill, Sequence, useCurrentFrame } from "remotion";
 import { Subtitles } from "../cnc/overlays/kit";
+import { Brand } from "./overlays/Brand";
 import { Labels } from "./overlays/Labels";
 import { SoundTrack } from "./SoundTrack";
 import { World } from "./three/World";
-import { LINES } from "./timeline";
+import { BRAND, LINES } from "./timeline";
 
-/** Subtitles can be turned off, for example to add captions elsewhere. */
-export type RailProps = { subtitles: boolean };
+export type RailProps = {
+  /** Can be turned off, for example to add captions elsewhere. */
+  subtitles: boolean;
+  /** Trans Machine version: logo at the start, closing lines and contact at the end. */
+  brand: boolean;
+};
 
-const Subs: React.FC = () => <Subtitles f={useCurrentFrame()} lines={LINES} />;
+const Subs: React.FC<{ brand: boolean }> = ({ brand }) => <Subtitles f={useCurrentFrame()} lines={brand ? BRAND.lines : LINES} />;
 
-export const RailExplainer: React.FC<RailProps> = ({ subtitles }) => (
+export const RailExplainer: React.FC<RailProps> = ({ subtitles, brand }) => (
   <AbsoluteFill>
     <Sequence name="3D" layout="none">
-      <World />
+      <World brand={brand} />
     </Sequence>
     <Sequence name="Labels">
-      <Labels />
+      <Labels title={!brand} />
     </Sequence>
-    {subtitles ? (
-      <Sequence name="Subtitles">
-        <Subs />
+    {brand ? (
+      <Sequence name="Trans Machine">
+        <Brand />
       </Sequence>
     ) : null}
-    <SoundTrack />
+    {subtitles ? (
+      <Sequence name="Subtitles">
+        <Subs brand={brand} />
+      </Sequence>
+    ) : null}
+    <SoundTrack brand={brand} />
   </AbsoluteFill>
 );
