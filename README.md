@@ -14,7 +14,7 @@ All on-screen copy is Vietnamese.
 | `PADLogoDebut`          | 1080x1920 | 30  | 900    | 30 s   | 3D style prototype (scenes 4 to 6 only) |
 | `CncExplainer`          | 1920x1080 | 30  | 3394   | 113 s  | Unbranded explainer: how a CNC machine works (3D, Vietnamese narration) |
 | `RailExplainer`         | 1920x1080 | 30  | 3396   | 113 s  | Unbranded explainer: CNC machining for rail (3D, English narration) |
-| `RailExplainerTransMachine` | 1920x1080 | 30 | 3686 | 123 s | Same film with the Trans Machine logo, closing lines and contact card |
+| `RailExplainerTransMachine` | 1920x1080 | 30 | 3679 | 123 s | Same film with the Trans Machine logo, closing lines and contact card |
 
 Both compositions use the same scenes. Every scene reads the frame size with
 `useVideoConfig()` and switches to a vertical layout (60px margins instead of 120px).

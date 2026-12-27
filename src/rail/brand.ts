@@ -6,7 +6,7 @@ import { BRAND, end } from "./timeline";
 
 export const TM = {
   blue: "#00659a",
-  headline: "Rail parts, machined to your drawing",
+  headline: "Railroad parts, machined to your drawing",
   steps: [
     { title: "Cut", detail: "20+ CNC mills and lathes" },
     { title: "Measured", detail: "In-house CMM inspection" },
@@ -20,6 +20,6 @@ export const BRAND_CUE = {
   logo: end("f3", 20),
   headline: BRAND.at("b1", 4),
   /** One per word: cut, measure, stock. */
-  steps: [BRAND.at("b2", 0), BRAND.part("b2", 1) - 2, BRAND.within("b2", 0.54)],
+  steps: [BRAND.at("b2", 0), BRAND.part("b2", 1) - 2, BRAND.within("b2", 0.5)],
   contact: BRAND.at("b3", 2),
 };
