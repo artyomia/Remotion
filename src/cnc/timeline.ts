@@ -9,7 +9,7 @@ export const FPS = 30;
 
 /** Seconds of silence before each line. */
 const GAP: Record<string, number> = {
-  h1: 0.7, h2: 0.35, h3: 0.45,
+  h1: 0.47, h2: 0.35, h3: 0.45,
   w1: 2.6, w2: 0.5, w3: 0.5,
   a1: 0.8, a2: 0.45, a3: 0.65, a4: 0.65, a5: 0.9,
   c1: 1.9, c2: 0.55, c3: 0.4, c4: 0.9,

@@ -217,7 +217,7 @@ npx remotion render CncExplainer out/cnc-no-subs.mp4 --props='{"subtitles":false
 | Path | Content |
 | --- | --- |
 | `scripts/cnc/script.json` | Narration text, one entry per line |
-| `scripts/cnc/takes/`, `takes.json` | The narration as recorded: two long takes and where each line starts and ends |
+| `scripts/cnc/takes/`, `takes.json` | The narration as recorded: two long takes, one retake, and where each line starts and ends |
 | `scripts/cnc/voice_takes.py` | Cuts the takes into `public/cnc/vo/` and writes `src/cnc/voice.json` |
 | `scripts/cnc/voice.py` | Alternative: a free offline voice (Piper) |
 | `scripts/cnc/sfx.py` | Synthesizes the music bed and effects in `public/cnc/sfx/` |

@@ -9,9 +9,9 @@ import { EX, POINTS, ramp, rigAt, SWAP } from "./rig";
 import type { AxisName } from "./theme";
 import { at, CNC_DURATION, end, LINES, part, S, within } from "./timeline";
 
-const VOICE = 1.4;
-const BED_OPEN = 0.4;
-const BED_DUCKED = 0.15;
+const VOICE = 1.2;
+const BED_OPEN = 0.36;
+const BED_DUCKED = 0.13;
 
 const sfx = (name: string) => staticFile(`cnc/sfx/${name}.mp3`);
 
@@ -90,7 +90,7 @@ const Cutting: React.FC<{ from: number; to: number; level: number; tail: number 
       src={sfx("cutting")}
       volume={(f) => {
         const speaking = 1 - (DUCK[Math.min(CNC_DURATION - 1, from + f)] - BED_DUCKED) / (BED_OPEN - BED_DUCKED);
-        return level * (1 - 0.5 * speaking) * ramp(f, 0, 6) * (1 - ramp(f, to - from - tail, to - from - 1));
+        return level * (1 - 0.75 * speaking) * ramp(f, 0, 6) * (1 - ramp(f, to - from - tail, to - from - 1));
       }}
     />
   </Sequence>

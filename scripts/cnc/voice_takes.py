@@ -60,7 +60,7 @@ for name, cuts in takes.items():
         parts = [0.0]
         for m in marks[1:-1]:
             i = int(m * SR) - off
-            parts.append(round((i + bounds(seg[i:])[0] - a) / SR, 3))
+            parts.append(round(float(i + bounds(seg[i:])[0] - a) / SR, 3))
         y = seg[a:b].copy()
         n, k = int(0.01 * SR), int(0.05 * SR)
         y[:n] *= np.linspace(0, 1, n)
