@@ -1,0 +1,258 @@
+[
+  {
+    "id": "h1",
+    "scene": "hook",
+    "text": "Không ai cầm lưỡi dao này cả.",
+    "seconds": 1.567,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "h2",
+    "scene": "hook",
+    "text": "Vậy cái gì đang điều khiển nó?",
+    "seconds": 1.544,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "h3",
+    "scene": "hook",
+    "text": "Câu trả lời là những con số.",
+    "seconds": 1.474,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "w1",
+    "scene": "what",
+    "text": "CNC nghĩa là điều khiển bằng số, nhờ máy tính.",
+    "seconds": 2.972,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "w2",
+    "scene": "what",
+    "text": "Ngày trước, người thợ phải quay tay để di chuyển từng trục của máy.",
+    "seconds": 3.286,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "w3",
+    "scene": "what",
+    "text": "Với CNC, động cơ quay thay tay người, theo đúng con số máy tính đưa ra.",
+    "seconds": 4.807,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "a1",
+    "scene": "axes",
+    "text": "Chiếc máy này di chuyển theo ba trục.",
+    "seconds": 1.649,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "a2",
+    "scene": "axes",
+    "text": "Trục X đưa bàn máy sang trái, sang phải.",
+    "seconds": 2.368,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "a3",
+    "scene": "axes",
+    "text": "Trục Y đưa bàn máy ra trước, về sau.",
+    "seconds": 2.438,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "a4",
+    "scene": "axes",
+    "text": "Trục Z đưa dao lên, xuống.",
+    "seconds": 1.658,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "a5",
+    "scene": "axes",
+    "text": "Chỉ cần ba con số, máy biết chính xác mũi dao phải đến điểm nào.",
+    "seconds": 3.587,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "c1",
+    "scene": "code",
+    "text": "Muốn làm một chi tiết, kỹ sư vẽ nó trên máy tính.",
+    "seconds": 2.64,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "c2",
+    "scene": "code",
+    "text": "Phần mềm tính sẵn đường đi cho dao,",
+    "seconds": 1.926,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "c3",
+    "scene": "code",
+    "text": "rồi viết thành từng dòng lệnh, gọi là G-code.",
+    "seconds": 2.206,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "c4",
+    "scene": "code",
+    "text": "Ví dụ, dòng này bảo dao cắt thẳng tới điểm X 40, Y 25, với tốc độ 600 milimét mỗi phút.",
+    "seconds": 6.293,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "d1",
+    "scene": "drive",
+    "text": "Vậy con số biến thành chuyển động bằng cách nào?",
+    "seconds": 2.322,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "d2",
+    "scene": "drive",
+    "text": "Bộ điều khiển đọc lệnh, rồi ra tín hiệu cho động cơ.",
+    "seconds": 2.786,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "d3",
+    "scene": "drive",
+    "text": "Động cơ xoay trục vít, trục vít đẩy bàn máy đi.",
+    "seconds": 2.317,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "d4",
+    "scene": "drive",
+    "text": "Ở máy này, vít xoay một vòng thì bàn máy tiến đúng 10 milimét.",
+    "seconds": 3.471,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "d5",
+    "scene": "drive",
+    "text": "Cảm biến liên tục báo về vị trí thật. Nếu lệch, máy tự chỉnh lại ngay.",
+    "seconds": 3.877,
+    "parts": [
+      0.0,
+      2.112
+    ]
+  },
+  {
+    "id": "k1",
+    "scene": "cut",
+    "text": "Bây giờ, máy bắt đầu cắt.",
+    "seconds": 1.428,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "k2",
+    "scene": "cut",
+    "text": "Dao quay hàng nghìn vòng mỗi phút, và đi theo từng dòng lệnh.",
+    "seconds": 3.019,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "k3",
+    "scene": "cut",
+    "text": "Mỗi lượt chạy, dao gọt đi một lớp kim loại mỏng,",
+    "seconds": 2.44,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "k4",
+    "scene": "cut",
+    "text": "cho đến khi chỉ còn lại đúng chi tiết đã vẽ.",
+    "seconds": 2.299,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "r1",
+    "scene": "result",
+    "text": "Sai số có thể chỉ cỡ một phần trăm milimét, nhỏ hơn nhiều so với bề dày một sợi tóc.",
+    "seconds": 4.923,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "r2",
+    "scene": "result",
+    "text": "Và làm một nghìn cái, cái nào cũng như cái đầu tiên.",
+    "seconds": 2.682,
+    "parts": [
+      0.0
+    ]
+  },
+  {
+    "id": "e1",
+    "scene": "end",
+    "text": "Vẽ chi tiết. Tính đường dao. Viết thành lệnh. Máy chạy theo.",
+    "seconds": 3.304,
+    "parts": [
+      0.0,
+      0.797,
+      1.737,
+      2.491
+    ]
+  },
+  {
+    "id": "e2",
+    "scene": "end",
+    "text": "CNC là như vậy: biến con số thành chuyển động.",
+    "seconds": 2.67,
+    "parts": [
+      0.0
+    ]
+  }
+]
