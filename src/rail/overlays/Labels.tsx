@@ -96,7 +96,7 @@ const Turning: React.FC<{ f: number }> = ({ f }) => {
   const n = part("t4", 1) + 26;
   return (
     <>
-      <Title f={f} from={at("t2", 6)} to={at("t3", -8)} title="Turning" sub="The part spins" left={760} top={70} />
+      <Title f={f} from={at("t2", 34)} to={at("t3", -8)} title="Turning" sub="The part spins" left={620} top={70} />
       <Pin f={f} from={part("t4", 1) + 10} to={S.mill} at={s} label={off(s, 60, 250)} text="Bearing seat" color={R.cutInk} />
       {f >= n - 2 ? (
         <div style={{ position: "absolute", left: 150, top: 92, ...rise(f, n, S.mill) }}>
@@ -161,7 +161,7 @@ const Pins: React.FC<{ f: number }> = ({ f }) => {
   const p = projector(f);
   const tag = (i: number, text: string, color: string, from: number, to: number) => {
     if (f < from || f > to + 8) return null;
-    const a = p(STATIONS[i] + 4.1, 11.4, 0);
+    const a = p(STATIONS[i] + 4.1, i === 1 ? 10.7 : 11.4, 0);
     return (
       <div style={{ position: "absolute", left: a[0], top: a[1], translate: "0 -50%" }}>
         <Heading size={96} style={{ color, whiteSpace: "nowrap", ...rise(f, from, to) }}>{text}</Heading>

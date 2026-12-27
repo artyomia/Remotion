@@ -119,7 +119,7 @@ export const Rough: React.FC<{ frame: number; mats: Mats }> = ({ frame, mats }) 
           </group>
         ) : null}
       </group>
-      {frame > JOB.eyeA.from - 32 && frame < JOB.top.to + 24 ? (
+      {frame > JOB.eyeA.from - 35 && frame < JOB.top.to + 36 ? (
         <group position={tip} scale={2}>
           <Tool angle={-frame * 0.6} spin={0.6} mats={mats} />
         </group>

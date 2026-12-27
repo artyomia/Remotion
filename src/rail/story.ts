@@ -160,7 +160,7 @@ export const spindleSpeed = (f: number) => spinRate(f) / 0.36;
 /** Valve block in centimetres, centred on x and z; y = 0 is mid height. */
 export const BLOCK = { x: 12, y: 6, z: 7.9, skin: 0.34 };
 export const PORT = { x: 3, r: 0.72, deep: 4 };
-export const FACE = { from: within("m2", 0.62), to: within("m3", 0.4), r: 2.3, z: [-1.9, 1.9] };
+export const FACE = { from: within("m2", 0.94), to: within("m3", 0.4), r: 2.3, z: [-1.9, 1.9] };
 export const DRILL_CUT = within("m3", 0.4);
 const DRILL = { from: DRILL_CUT + 14, len: 36, hop: 20 };
 export const DRILLS = [-PORT.x, PORT.x].map((x, i) => {
@@ -239,7 +239,8 @@ export const jobAt = (f: number) => {
   const turn = (j: { from: number; to: number }) => ramp(f, j.from, j.to, linear);
   return { mark: ramp(f, JOB.mark, JOB.mark + 16), eyeA: turn(JOB.eyeA), eyeB: turn(JOB.eyeB), top: turn(JOB.top), bore: turn(JOB.bore) };
 };
-/** Upright cutter tip, world units. It visits eye A, eye B, then the adapter top. */
+/** Upright cutter tip, world units. It comes and goes from high up, so its
+ * shadow is out of the picture too when it appears or leaves. It visits eye A, eye B, then the adapter top. */
 export const cutterAt = (f: number): V3 => {
   const j = jobAt(f);
   const eye = (x: number, ri: number, ro: number, k: number): V3 => {
@@ -263,13 +264,13 @@ export const cutterAt = (f: number): V3 => {
     return [mix(p[0], q[0], k), mix(p[1], q[1], k) + Math.sin(k * Math.PI) * 3.2, mix(p[2], q[2], k)];
   };
   const up = (p: V3, h: number): V3 => [p[0], p[1] + h, p[2]];
-  if (f < JOB.eyeA.from) return up(pa, 16 * (1 - ramp(f, JOB.eyeA.from - 30, JOB.eyeA.from)));
+  if (f < JOB.eyeA.from) return up(pa, 46 * (1 - ramp(f, JOB.eyeA.from - 34, JOB.eyeA.from)));
   if (f < JOB.eyeA.to) return pa;
   if (f < JOB.eyeB.from) return hop(pa, pb, JOB.eyeA.to, JOB.eyeB.from);
   if (f < JOB.eyeB.to) return pb;
   if (f < JOB.top.from) return hop(pb, pt, JOB.eyeB.to, JOB.top.from);
   if (f < JOB.top.to) return pt;
-  return up(pt, 18 * ramp(f, JOB.top.to, JOB.top.to + 22));
+  return up(pt, 60 * ramp(f, JOB.top.to, JOB.top.to + 34));
 };
 export const cutterBusy = (f: number) =>
   [JOB.eyeA, JOB.eyeB, JOB.top].some((j) => f >= j.from && f < j.to);

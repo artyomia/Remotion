@@ -70,7 +70,7 @@ const CUES: Cue[] = [
   pop(at("x2", 30)), pop(within("x2", 0.24)), pop(within("x2", 0.36), 0.24),
   whoosh(LIFT.from + 6, 0.34),
   pop(LIFT.to + 2),
-  whoosh(S.lathe - 6), whoosh(at("t2", 2), 0.2),
+  whoosh(S.lathe - 6), whoosh(at("t2", 30), 0.2),
   pop(part("t4", 1) + 10), { src: shared("chime"), f: part("t4", 1) + 28, v: 0.28 },
   whoosh(S.mill - 6), whoosh(at("m2", 2), 0.2),
   whoosh(OPEN.from - 2, 0.4),
